@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="steel" cx="38%" cy="28%" r="74%">
+      <stop offset="0" stop-color="#fff" />
+      <stop offset=".38" stop-color="#c5cec8" />
+      <stop offset=".7" stop-color="#788780" />
+      <stop offset="1" stop-color="#e4e9e4" />
+    </radialGradient>
+    <radialGradient id="batter" cx="42%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fffdf3" />
+      <stop offset="1" stop-color="#e9e2cd" />
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="15" stdDeviation="13" flood-color="#001b14" flood-opacity=".5" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#0b4f3e" />
+  <circle cx="62" cy="72" r="118" fill="#2a705d" opacity=".23" />
+  <circle cx="481" cy="476" r="168" fill="#063c30" opacity=".45" />
+  <g filter="url(#shadow)">
+    <circle cx="256" cy="256" r="190" fill="#56655f" />
+    <circle cx="256" cy="250" r="184" fill="url(#steel)" stroke="#f4f4ed" stroke-width="5" />
+    <circle cx="256" cy="250" r="151" fill="#87938d" stroke="#64716b" stroke-width="4" />
+    <circle cx="256" cy="244" r="137" fill="url(#batter)" />
+    <path d="M167 219c34-32 84-46 135-32M183 304c40 27 103 34 146 5" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="8" opacity=".35" />
+    <circle cx="214" cy="258" r="5" fill="#d9d2bd" opacity=".7" />
+    <circle cx="296" cy="287" r="4" fill="#d9d2bd" opacity=".65" />
+    <circle cx="323" cy="225" r="3" fill="#d9d2bd" opacity=".7" />
+  </g>
+</svg>
