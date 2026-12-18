@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { createPortal } from 'react-dom';
+import Splash from './components/splash/Splash.jsx';
+import FooterCredit from './components/layout/FooterCredit.jsx';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight,
   Clock3, MapPin, Menu as MenuIcon, Phone, ShoppingBag, X,
 } from 'lucide-react';
 
-// Replace these placeholders with the restaurant's details.
 const BUSINESS_DETAILS = {
   address: 'Gopal Nagar Puntha, Near Nagammatalli Temple Road',
   cityPinCode: 'Rajahmundry, 533101',
@@ -298,14 +299,7 @@ function DishCarousel() {
   );
 }
 
-function Hero() {
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setIsReady(true));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
+function Hero({ isReady }) {
   return (
     <section className={`hero${isReady ? ' hero-ready' : ''}`} id="home">
       <div className="wedge hero-wedge" aria-hidden="true" />
@@ -597,20 +591,27 @@ function Footer() {
         <div className="footer-contact"><span className="detail-label">COME SAY HELLO</span><p>{BUSINESS_DETAILS.address}<br />{BUSINESS_DETAILS.cityPinCode}</p><a href="#contact">{BUSINESS_DETAILS.phoneNumber}</a><span>{BUSINESS_DETAILS.socialHandle}</span></div>
         <a className="back-top" href="#home" aria-label="Back to top"><ArrowUpRight size={21} /></a>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Ramya's Tiffins. Made with care.</span><span>Freshly prepared. Always welcoming.</span></div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Ramya's Tiffins. Made with care.</span>
+        <FooterCredit />
+        <span>Freshly prepared. Always welcoming.</span>
+      </div>
     </footer>
   );
 }
 
 export default function App() {
   const pageRef = usePageScrollEffects();
+  const [splashDone, setSplashDone] = useState(false);
+  const handleSplashDone = useCallback(() => setSplashDone(true), []);
 
   return (
     <>
+      <Splash onDone={handleSplashDone} />
       <Navbar />
       <main>
         <div className="page" id="page" ref={pageRef}>
-          <Hero />
+          <Hero isReady={splashDone} />
           <MenuSection />
           <div className="edge" aria-hidden="true" />
         </div>

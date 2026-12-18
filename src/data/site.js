@@ -1,3 +1,7 @@
+export const SPLASH_BRAND = 'I C S Y';
+export const SPLASH_CAPTION = 'Developed by';
+export const CREDIT_PREFIX = 'Developed by';
+
 export const site = {
   name: "Ramya's Tiffins",
   tagline: 'A taste of tradition, served fresh.',
